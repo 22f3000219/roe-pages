@@ -1,0 +1,15 @@
+cd ~/roe-pages && mkdir -p maze && pbpaste > maze/sales.csv && python3 - <<'EOF'
+import csv, json
+rows = list(csv.DictReader(open("maze/sales.csv")))
+rev = {}
+for r in rows:
+    rev[r["item"]] = rev.get(r["item"], 0) + int(r["qty"]) * float(r["price"])
+total = sum(rev.values())
+out = {"code": "tds-581b5f54fa",
+       "orders": len({r["order"] for r in rows}),
+       "revenue": int(total) if total == int(total) else total,
+       "top_item": max(rev, key=rev.get)}
+json.dump(out, open("maze/data.json", "w"))
+print(out)
+EOF
+git add -A && git commit -m "maze level 2" && git push
