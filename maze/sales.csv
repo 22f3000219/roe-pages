@@ -1,1 +1,15 @@
-pbpaste > ~/roe-pages/maze/sales.csv; head -3 ~/roe-pages/maze/sales.csv
+order,region,item,qty,price
+A100,South,tea,6,20
+A101,West,samosa,7,30
+A102,East,tea,9,20
+A103,North,juice,6,59
+A104,North,lassi,8,36
+A105,South,juice,3,59
+A106,West,tea,3,20
+A107,East,dosa,4,38
+A108,West,dosa,7,38
+A109,South,tea,6,20
+A110,North,lassi,2,36
+A111,West,dosa,3,38
+A112,South,tea,3,20
+A113,East,dosa,4,38
